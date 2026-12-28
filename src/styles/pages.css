@@ -1085,7 +1085,7 @@
     top: 50%;
     translate: 50% -54%;
     width: auto;
-    height: 118%;
+    height: min(118%, 82vw);
   }
   .metal-hint {
     order: 2;
@@ -1363,5 +1363,210 @@
   }
   .board h1 + .quiet .link {
     min-height: 0;
+  }
+}
+
+/* On a phone each tool is one screen between the top bar and the dock. The drawing takes the height that is left. */
+@media (max-width: 62rem) and (orientation: portrait) {
+  .room,
+  .trade {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: calc(100svh - 3.6rem - var(--dock));
+    min-height: 31rem;
+  }
+  .room-words h1,
+  .trade-words h1 {
+    font-size: clamp(1.5rem, 7.3vw, 3rem);
+    white-space: nowrap;
+  }
+  .room-words {
+    padding: 0.9rem var(--gut) 0.3rem;
+  }
+  .room-words .lead {
+    margin-top: 0.2rem;
+  }
+  .room-says {
+    min-height: 1.4em;
+  }
+  .room-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.7rem;
+  }
+  .room-draw {
+    flex: 1;
+    height: auto;
+    min-height: 6rem;
+  }
+  .room-tabs button {
+    min-height: 2.9rem;
+    padding-block: 0.2rem;
+    line-height: 1.2;
+  }
+  .room-tabs b {
+    font-size: min(1rem, 3.9vw);
+    white-space: nowrap;
+  }
+  .room-card {
+    margin-top: 0;
+    padding-top: 0.6rem;
+    min-height: 0;
+  }
+  .room-card dl {
+    margin-top: 0.3rem;
+  }
+  .trade {
+    padding: 0.9rem 0 0.6rem;
+  }
+  .trade-tabs {
+    margin-top: 0.6rem;
+  }
+  .trade-tabs button {
+    font-size: min(1rem, 3.9vw);
+    white-space: nowrap;
+  }
+  .trade-sheet {
+    flex: 1;
+    min-height: 0;
+    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .trade-draw {
+    flex: 1;
+    height: auto;
+    min-height: 5rem;
+  }
+  .trade-text {
+    margin-top: 0.8rem;
+    min-height: 7.4rem;
+  }
+}
+@media (max-width: 62rem) and (max-height: 45rem) and (orientation: portrait) {
+  /* The chosen name is on its button already. */
+  .trade .block-title div:first-child,
+  .room-card > p {
+    display: none;
+  }
+  .trade .block-title div {
+    padding: 0.25rem 0.7rem 0.35rem;
+  }
+}
+@media (max-width: 38rem) and (orientation: portrait) {
+  .room-card dl {
+    grid-template-columns: 1.25fr 1fr;
+    white-space: nowrap;
+  }
+  .room-card dl > :nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 62rem) and (orientation: portrait) {
+  .metal-in {
+    box-sizing: border-box;
+    height: calc(100svh - 3.6rem - var(--dock));
+    min-height: 32rem;
+    padding: 0.9rem 0 0.7rem;
+  }
+  .metal-view {
+    flex: 1;
+    height: auto;
+    min-height: 8rem;
+  }
+  .metal-card {
+    margin-top: 0.6rem;
+    min-height: 0;
+  }
+  /* Three short facts share a line. */
+  .metal-card dl {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 0 0.8rem;
+  }
+  .metal-card dl div {
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-content: start;
+  }
+  .metal-card dl > :nth-child(n + 4) {
+    grid-column: 1/-1;
+    grid-template-columns: 5.4rem 1fr;
+  }
+  .metal-card dd {
+    font-size: 0.98rem;
+  }
+  .metal-card dt {
+    font-size: 0.92rem;
+  }
+  .metal-card dl > :nth-child(-n + 3) dd {
+    min-height: 1.4rem;
+  }
+}
+@media (max-width: 62rem) and (max-height: 45rem) and (orientation: portrait) {
+  .metal-names button {
+    min-height: 2.6rem;
+  }
+  .metal-hint {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 23.5rem) {
+  .metal-card dt {
+    font-size: 0.84rem !important;
+  }
+  .metal-says {
+    font-size: 1rem;
+    line-height: 1.32;
+  }
+  .metal-in {
+    padding-bottom: 0.2rem !important;
+  }
+}
+
+/* On a phone the board shows the list, or one job. The phone's own back button goes back to the list. */
+.job-back {
+  display: none;
+}
+@media (max-width: 62rem) {
+  .board:not(.reading) .job,
+  .board.reading :is(.board-top, .board-body > :first-child) {
+    display: none;
+  }
+  .job-back {
+    display: inline-flex;
+  }
+}
+@media (max-width: 38rem) {
+  .lot-dots {
+    grid-template-columns: repeat(40, 1fr);
+    gap: 1px;
+  }
+  .sheet :is(th, td) {
+    font-size: 0.84rem !important;
+    padding-left: 0.4rem !important;
+  }
+  .sheet tr > :first-child {
+    white-space: nowrap;
+    padding-left: 0 !important;
+  }
+}
+@media (max-width: 62rem) and (max-height: 45rem) and (orientation: portrait) {
+  .band {
+    padding-block: 2rem;
+  }
+  .shot img {
+    height: 31svh;
+  }
+  .shot-words {
+    padding: 1.1rem var(--gut) 1.6rem;
+  }
+  #report .lead,
+  .shot-words .lead {
+    display: none;
   }
 }

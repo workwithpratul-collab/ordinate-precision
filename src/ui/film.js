@@ -12,7 +12,8 @@ export class Film {
     this.at = 0;
     this.drawn = -1;
     this.pen = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d", { alpha: false }));
-    addEventListener("resize", () => this.size());
+    // Whatever changes the size of the box, the picture keeps its shape.
+    new ResizeObserver(() => this.size()).observe(canvas);
     this.size();
   }
   size() {

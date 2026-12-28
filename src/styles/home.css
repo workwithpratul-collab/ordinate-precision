@@ -744,10 +744,10 @@
   }
   .after-list {
     grid-template-columns: 1fr;
-    margin: 1.6rem 0 1.4rem;
+    margin: 1rem 0 0.4rem;
   }
   .after-list li {
-    padding: 0 0 1.5rem 1.7rem;
+    padding: 0 0 1rem 1.7rem;
   }
   .after-list li::before {
     left: 0.55rem;

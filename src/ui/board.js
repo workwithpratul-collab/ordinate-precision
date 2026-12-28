@@ -18,6 +18,14 @@ export function startBoard() {
   let open = location.hash.slice(1);
   const first = () => toPrice(list, Date.now())[0]?.id ?? list[0]?.id ?? "";
   if (!list.some((q) => q.id === open)) open = first();
+  const narrow = () => matchMedia("(max-width: 62rem)").matches;
+  /** On a phone the address says which job is open, so going back shows the list again. */
+  const turn = () => {
+    const id = location.hash.slice(1);
+    const known = list.some((q) => q.id === id);
+    root.classList.toggle("reading", known);
+    if (known) open = id;
+  };
   /** @param {string} id @param {Partial<Quote>} change */
   const edit = (id, change) => {
     list = list.map((q) => (q.id === id ? { ...q, ...change } : q));
@@ -29,6 +37,7 @@ export function startBoard() {
     const li = el("li");
     const b = el("button", "req");
     b.type = "button";
+    b.dataset.id = q.id;
     b.setAttribute("aria-current", String(q.id === open));
     b.append(el("span", "req-no", String(q.no)), el("b", "", q.part));
     b.append(el("span", "req-who", `${q.qty} pcs, ${q.firm || q.who}`));
@@ -40,11 +49,10 @@ export function startBoard() {
       b.append(s, bar);
     } else b.append(el("span", "req-time", STAGES.find((s) => s[0] === q.stage)?.[1] ?? ""));
     b.addEventListener("click", () => {
+      if (narrow()) return void (location.hash = q.id);
       open = q.id;
       draw();
-      const j = need(".job", root);
-      if (innerWidth < 992) j.scrollIntoView({ behavior: "smooth", block: "start" });
-      j.focus({ preventScroll: true });
+      need(".job", root).focus({ preventScroll: true });
     });
     li.append(b);
     return li;
@@ -123,7 +131,10 @@ export function startBoard() {
       d.append(el("dt", "", k), el("dd", "", v));
       dl.append(d);
     }
-    box.replaceChildren(head, dl);
+    const back = el("button", "link job-back", "All requests");
+    back.type = "button";
+    back.addEventListener("click", () => (location.hash = ""));
+    box.replaceChildren(back, head, dl);
     if (q.words) box.append(el("p", "job-words", `“${q.words}”`));
     if (q.size.length) box.append(el("p", "", verdict(q.size).text));
     const gaps = missing(q);
@@ -209,7 +220,17 @@ export function startBoard() {
     open = first();
     draw();
   });
+  turn();
   onUnit(draw);
+  addEventListener("hashchange", () => {
+    const was = open;
+    turn();
+    draw();
+    if (!narrow()) return;
+    scrollTo({ top: 0, behavior: "instant" });
+    if (root.classList.contains("reading")) need(".job", root).focus({ preventScroll: true });
+    else root.querySelector(`[data-id="${was}"]`)?.scrollIntoView({ block: "center" });
+  });
   setInterval(() => {
     if (!root.contains(document.activeElement)) draw();
   }, 60000);

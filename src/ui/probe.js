@@ -14,7 +14,7 @@ export function startProbe(root) {
   const tall = matchMedia("(max-width: 62rem)").matches;
   const film = new Film(canvas, frames(`${ROOT}film/${tall ? "pt" : "pw"}/`, SHOTS), {
     x: 1,
-    y: 0.5,
+    y: tall ? 1 : 0.5,
   });
   const list = need(".probe-list", root);
   TOUCH.forEach((t, i) => {

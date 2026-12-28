@@ -275,3 +275,57 @@ input[type="range"]::-moz-range-thumb {
     font-size: 34px;
   }
 }
+
+/* The probe on a phone: the picture takes the height that the list leaves */
+@media (max-width: 62rem) and (orientation: portrait) {
+  .probe {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--dock));
+    min-height: 31rem;
+  }
+  /* On its own page the bar at the top takes some of the height. */
+  .probe:first-child {
+    height: calc(100svh - 3.6rem - var(--dock));
+  }
+  .probe-words h2 {
+    font-size: clamp(1.6rem, 7.4vw, 3rem);
+    white-space: nowrap;
+  }
+  .probe-words .small-print a {
+    white-space: nowrap;
+  }
+  .probe-film {
+    mask-image: linear-gradient(#000 93%, transparent);
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 9rem;
+    max-width: none;
+    max-height: 100vw;
+  }
+  .probe-words {
+    padding-bottom: 0.6rem;
+  }
+  .probe-words h1 {
+    font-size: clamp(1.6rem, 7.6vw, 3rem);
+    white-space: nowrap;
+  }
+  .probe-list {
+    margin: 0.7rem 0 0.4rem;
+  }
+  .probe-want {
+    font-size: min(1rem, 3.9vw);
+    white-space: nowrap;
+  } /* Never so wide that the front corner of the part falls off the bottom */
+  .probe-film {
+    container-type: size;
+    display: grid;
+    justify-items: center;
+  }
+  .probe-film canvas {
+    width: min(100cqw, 146cqh);
+    height: 100cqh;
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  }
+}
