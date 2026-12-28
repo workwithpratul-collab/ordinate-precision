@@ -1,7 +1,7 @@
 name: Check and publish
 on:
   push:
-    branches: [main]
+    branches: [main, trial]
   pull_request:
 permissions:
   contents: read
