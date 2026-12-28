@@ -30,7 +30,10 @@ for (const url of PAGES)
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
-      axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`),
+      axe.violations.map(
+        (v) =>
+          `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.any[0]?.message ?? ""}`).join(" | ")}`,
+      ),
     ).toEqual([]);
     expect(errors).toEqual([]);
   });

@@ -265,13 +265,17 @@ export function startMill() {
     });
     tabs.append(b);
   });
+  let watching = false;
+  /** Runs while the film plays. The length may not be known yet when it starts. */
   const follow = () => {
-    if (video.paused || !video.duration) return;
-    if (stop === Infinity) mark(stepAt((video.currentTime / video.duration) * FRAMES));
-    else if (video.currentTime >= stop) video.pause();
+    watching = !video.paused;
+    if (!watching) return;
+    if (stop === Infinity)
+      mark(stepAt((video.currentTime / (video.duration || Infinity)) * FRAMES));
+    else if (video.currentTime >= stop && !video.seeking) video.pause();
     requestAnimationFrame(follow);
   };
-  video.addEventListener("play", follow);
+  video.addEventListener("play", () => watching || follow());
   mark(0);
   let played = false;
   new IntersectionObserver(
