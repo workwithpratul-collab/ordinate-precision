@@ -622,7 +622,7 @@
     height: calc(100svh - var(--dock) - 15.6rem);
     min-height: 16rem;
     object-fit: cover;
-    object-position: 50% 50%;
+    object-position: 50% 46%;
   }
   .mill-say {
     max-width: none;
