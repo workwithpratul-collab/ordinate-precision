@@ -254,37 +254,39 @@ export function startMill() {
     b.type = "button";
     b.addEventListener("click", async () => {
       tick();
+      // The choice holds from the tap on, even while the film is still arriving.
       mark(i);
+      const end = ((STEPS[i + 1]?.from ?? FRAMES) - 1) / FRAMES;
+      stop = end;
       if (!video.src) video.src = src;
       if (video.readyState < 1)
         await new Promise((ok) => video.addEventListener("loadedmetadata", ok, { once: true }));
-      const end = (STEPS[i + 1]?.from ?? FRAMES) - 1;
-      stop = (end / FRAMES) * video.duration;
-      video.currentTime = still ? stop : (s.from / FRAMES) * video.duration;
+      if (stop !== end) return;
+      video.currentTime = (still ? end : s.from / FRAMES) * video.duration;
       if (!still) video.play().catch(() => {});
     });
     tabs.append(b);
   });
+  const at = () => video.currentTime / (video.duration || Infinity);
   let watching = false;
   /** Runs while the film plays. The length may not be known yet when it starts. */
   const follow = () => {
     watching = !video.paused;
     if (!watching) return;
-    if (stop === Infinity)
-      mark(stepAt((video.currentTime / (video.duration || Infinity)) * FRAMES));
-    else if (video.currentTime >= stop && !video.seeking) video.pause();
+    if (stop === Infinity) mark(stepAt(at() * FRAMES));
+    else if (at() >= stop && !video.seeking) video.pause();
     requestAnimationFrame(follow);
   };
   video.addEventListener("play", () => watching || follow());
   mark(0);
-  let played = false;
+  // It waits while it is out of sight, and goes on from the same place.
   new IntersectionObserver(
     ([e]) => {
-      if (e.isIntersecting && !played && !still) {
-        played = true;
+      if (!e.isIntersecting) video.pause();
+      else if (!still && !video.ended && at() < stop) {
         if (!video.src) video.src = src;
         video.play().catch(() => {});
-      } else if (!e.isIntersecting) video.pause();
+      }
     },
     { threshold: 0.5 },
   ).observe(video);
