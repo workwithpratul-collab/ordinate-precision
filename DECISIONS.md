@@ -15,3 +15,5 @@
 - **The board counts working hours,** puts the least time left first, and gathers every missing answer into one email.
 - **Phones have no scroll film.** A short film plays once, and each step can be tapped.
 - **The next page is cut across the last one.** Later pages come from the left, earlier ones from the right.
+- **An iPhone shows about 660 pixels between its bars.** Every section is checked at that height.
+- **Pages show their heading at once and the rest when the tool is built,** so nothing jumps while loading.
