@@ -427,7 +427,7 @@ button {
   grid-column: 1/-1;
   color: var(--on-dark-2);
   font-size: 0.94rem;
-  max-width: 88ch;
+  max-width: 38rem;
 }
 
 @media (max-width: 62rem) {
@@ -608,4 +608,13 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* See the note in src/layout/head.html */
+.tool main > :not(:first-child),
+.tool .foot {
+  display: none;
+}
+.tool main > :first-child :not(h1, .lead, :has(h1, .lead)) {
+  visibility: hidden;
 }

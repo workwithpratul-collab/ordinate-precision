@@ -79,6 +79,7 @@ export default defineConfig({
   base: "./",
   plugins: [layout, letters],
   build: {
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       input: Object.fromEntries(pages.map((p) => [p || "home", resolve(p, "index.html")])),
     },

@@ -232,11 +232,11 @@ test("pages know whether they are later or earlier in the menu", async ({ page }
   await visit(page, "materials/");
   const turn = () => page.evaluate(() => document.documentElement.dataset.turn);
   await page.goto("/industries/");
-  expect(await turn()).toBe("on");
+  await expect.poll(turn).toBe("on");
   await page.goto("/machines/");
-  expect(await turn()).toBe("back");
+  await expect.poll(turn).toBe("back");
   await page.goto("/quality/");
-  expect(await turn()).toBe("on");
+  await expect.poll(turn).toBe("on");
   await page.goBack();
   await expect.poll(turn).toBe("back");
 });

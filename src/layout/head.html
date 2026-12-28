@@ -22,6 +22,11 @@
   }
 </style>
 <script>
+  // The heading shows at once. The rest waits until its tool is built, so nothing jumps. Never longer than 3 seconds.
+  if (document.documentElement.dataset.root === "../") {
+    document.documentElement.classList.add("tool");
+    setTimeout(() => document.documentElement.classList.remove("tool"), 3000);
+  }
   // Pages keep the order of the menu, so going back can look like going back.
   const pages = ["", "machines", "materials", "quality", "industries", "quote", "board"];
   const place = (path) =>

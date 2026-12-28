@@ -112,6 +112,6 @@ export function startTry(root) {
       if (part) view?.show(part.tri);
       else show({ name: "Our sample housing", tri, unitless: true, sample: true });
     },
-    "900px",
+    "350px",
   );
 }

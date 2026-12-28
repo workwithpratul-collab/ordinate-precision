@@ -12,6 +12,9 @@
 .gap {
   margin-top: 1.3rem;
 }
+.two > * {
+  min-width: 0;
+}
 .two {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
@@ -862,6 +865,7 @@
 
 /* The quote board */
 .board {
+  min-height: 100svh;
   padding: 1.4rem var(--gut) 3rem;
   max-width: 100rem;
 }
@@ -1214,8 +1218,14 @@
   }
   .sheet th,
   .sheet td {
-    font-size: 0.94rem;
-    padding-left: 0.5rem;
+    font-size: 0.92rem;
+    padding-left: 0.55rem;
+  }
+  .sheet tr > :first-child {
+    white-space: normal;
+  }
+  .sheet tr > :last-child {
+    display: none;
   }
   .trade-tabs {
     grid-template-columns: 1fr 1fr;
@@ -1271,6 +1281,9 @@
   }
   .block-title div:nth-child(3) {
     border-right: 0;
+  }
+  .ask-form form {
+    min-height: calc(100svh - 3.6rem);
   }
   .ask-form {
     display: flex;

@@ -6,12 +6,19 @@ import { need } from "./ui/dom.js";
 
 startPage();
 const at = document.body.dataset.at;
-if (at === "materials") import("./ui/metal.js").then((m) => m.startMetal());
-if (at === "machines") import("./ui/room.js").then((m) => m.startRoom());
-if (at === "industries") import("./ui/trade.js").then((m) => m.startTrade());
-if (at === "quote") import("./ui/quote.js").then((m) => m.startQuote());
-if (at === "board") import("./ui/board.js").then((m) => m.startBoard());
-if (at === "quality") {
-  import("./ui/probe.js").then((m) => m.startProbe(need("#probe")));
-  import("./ui/report.js").then((m) => m.startReport());
-}
+/** Loads what this page needs, and gives back how to start it. @type {Record<string, () => Promise<() => void>>} */
+const tools = {
+  materials: () => import("./ui/metal.js").then((m) => m.startMetal),
+  machines: () => import("./ui/room.js").then((m) => m.startRoom),
+  industries: () => import("./ui/trade.js").then((m) => m.startTrade),
+  quote: () => import("./ui/quote.js").then((m) => m.startQuote),
+  board: () => import("./ui/board.js").then((m) => m.startBoard),
+  quality: () =>
+    Promise.all([import("./ui/probe.js"), import("./ui/report.js")]).then(([a, b]) => () => {
+      a.startProbe(need("#probe"));
+      b.startReport();
+    }),
+};
+/** Showing the page and building the tool happen in one go, before the next picture is drawn. */
+const show = () => document.documentElement.classList.remove("tool");
+(tools[at ?? ""]?.() ?? Promise.resolve(() => {})).then((start) => (show(), start()), show);

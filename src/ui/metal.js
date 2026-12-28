@@ -27,9 +27,14 @@ export function startMetal() {
   root.classList.toggle("scrolls", scrolls);
   const lines = drawing("m", { block: false });
   box.append(lines);
+  /** @type {(()=>void)[]} */
+  const rest = [];
   const pics = MATERIALS.map((m, i) => {
     const p = el("img");
-    p.src = `${ROOT}mat/${m.id}.webp`;
+    // The first metal comes at once, the others a little later or at the first touch.
+    const src = `${ROOT}mat/${m.id}.webp`;
+    if (i === 0) p.src = src;
+    else rest.push(() => (p.src = src));
     p.alt = `The sample housing in ${m.name}`;
     p.width = 1600;
     p.height = 1200;
@@ -38,6 +43,10 @@ export function startMetal() {
     box.append(p);
     return p;
   });
+  const more = () => rest.splice(0).forEach((go) => go());
+  setTimeout(more, 3400);
+  for (const e of ["scroll", "pointerdown", "keydown"])
+    addEventListener(e, more, { once: true, passive: true });
   const edge = el("i", "metal-edge");
   box.append(edge);
   if (!still) {
