@@ -162,6 +162,15 @@ test("picking a size sends the probe there and writes the number", async ({ page
   await expect(row.getByRole("button")).toHaveAttribute("aria-pressed", "true");
 });
 
+test("a size picked at once is not overruled by the first measurement", async ({ page }) => {
+  await page.goto("/quality/");
+  const row = page.locator(".probe-list li").nth(2);
+  await row.getByRole("button").evaluate((b) => /** @type {HTMLElement} */ (b).click());
+  await page.waitForTimeout(1500);
+  await expect(row.getByRole("button")).toHaveAttribute("aria-pressed", "true");
+  await expect(row).toHaveClass(/read/, { timeout: 6000 });
+});
+
 test("sampling follows the plan", async ({ page }) => {
   await visit(page, "quality/");
   await page.getByRole("button", { name: "By the table" }).click();

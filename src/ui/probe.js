@@ -49,10 +49,15 @@ export function startProbe(root) {
     }),
   );
   const at = { f: 0 };
+  let begun = false;
   let loaded = false;
   /** @param {number} i @param {boolean} [said] */
   function go(i, said = false) {
-    if (said) tick();
+    if (said) {
+      tick();
+      // A choice always wins over the measurement that starts by itself.
+      begun = true;
+    }
     const t = TOUCH[i];
     rows.forEach((li, k) => {
       li.classList.toggle("on", k === i);
@@ -73,14 +78,13 @@ export function startProbe(root) {
     });
   }
   // The first size is measured as soon as the part is in view and its first pictures are here.
-  let begun = false;
   let inView = false;
   const begin = () => {
     if (begun || !loaded || !inView) return;
     begun = true;
-    if (still) rows.forEach((li) => li.classList.add("read"));
-    if (at.f === 0) go(0);
+    go(0);
   };
+  if (still) rows.forEach((li) => li.classList.add("read"));
   near(root, () => {
     film.load();
     setTimeout(() => {
