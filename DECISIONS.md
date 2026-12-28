@@ -17,3 +17,6 @@
 - **The next page is cut across the last one.** Later pages come from the left, earlier ones from the right.
 - **An iPhone shows about 660 pixels between its bars.** Every section is checked at that height.
 - **Pages show their heading at once and the rest when the tool is built,** so nothing jumps while loading.
+- **On a phone every tool fits between the top bar and the dock.** The drawing takes the height that the controls leave.
+- **On a phone the quote board shows the list or one job.** The phone's back button goes back to the list.
+- **The whole part is always in the picture,** in the film, the probe and the hero, at every size.
