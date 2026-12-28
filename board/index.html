@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Quote board | Ordinate Precision (concept)</title>
+    <meta
+      name="description"
+      content="For the office: every request, how much of the 24-hour promise is left, and what to ask before pricing."
+    />
+  </head>
+  <body data-at="board">
+    <!-- top -->
+    <main id="main">
+      <section class="board" id="board">
+        <header class="board-top">
+          <div>
+            <h1>Quote board</h1>
+            <p class="quiet">
+              Sample requests, kept only in this browser.
+              <button class="link board-reset" type="button">Start over</button>
+            </p>
+          </div>
+          <dl class="board-count num"></dl>
+        </header>
+        <div class="board-body">
+          <div>
+            <h2 class="board-h">To price, least time left first</h2>
+            <ul class="board-list" data-list="new"></ul>
+            <h2 class="board-h">Further along</h2>
+            <ul class="board-list" data-list="rest"></ul>
+          </div>
+          <article class="job" tabindex="-1" aria-label="The open request"></article>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

@@ -1,1 +1,267 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ordinate Precision (concept, in progress)</title><body style="font:18px/1.5 system-ui;display:grid;place-content:center;min-height:100svh;margin:0;padding:24px"><p>Ordinate Precision. Concept website, being built.</p></body></html>
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <!-- head -->
+    <title>Ordinate Precision | CNC milling and turning, Dayton, Ohio (concept)</title>
+    <meta
+      name="description"
+      content="CNC milling and turning in Dayton, Ohio. Send a 3D file, see at once if it fits our machines, and get a price from a machinist within one working day."
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="film/raw-d.webp"
+      media="(min-width: 62.01rem)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="film/raw-t.webp"
+      media="(max-width: 62rem)"
+      fetchpriority="high"
+    />
+    <script>
+      document.documentElement.classList.add("wait");
+      // If the page script never arrives, the words still do.
+      setTimeout(() => document.documentElement.classList.add("shown"), 8000);
+      try {
+        if (sessionStorage.seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("shown");
+      } catch {}
+    </script>
+  </head>
+  <body data-hero>
+    <!-- top -->
+    <main id="main">
+      <section class="cut dark" id="cut" aria-label="From your drawing to a finished part">
+        <div class="cut-in">
+          <div class="cut-shop">
+            <div class="cut-box">
+              <picture>
+                <source media="(max-width: 62rem)" srcset="film/raw-t.webp" />
+                <img
+                  src="film/raw-d.webp"
+                  alt="A block of aluminum in a machine vise. Its top is painted blue, with the outline of the part scratched into it."
+                  width="2880"
+                  height="1620"
+                  fetchpriority="high"
+                />
+              </picture>
+              <canvas class="cut-film" aria-hidden="true"></canvas>
+            </div>
+            <div class="cut-shade" aria-hidden="true"></div>
+          </div>
+          <div class="cut-box cut-lines" aria-hidden="true"></div>
+          <div class="cut-title">
+            <h1>From your drawing to a finished part</h1>
+            <p class="lead">
+              CNC milling and turning in Dayton, Ohio. Send a 3D file. A machinist sends back a
+              price within one working day.
+            </p>
+            <div class="cut-act">
+              <a class="button" href="quote/">Get a quote</a>
+              <a class="link" href="#try">Check if my part fits</a>
+            </div>
+          </div>
+          <div class="cut-dro">
+            <dl class="dro num" aria-hidden="true">
+              <div>
+                <dt>X</dt>
+                <dd></dd>
+              </div>
+              <div>
+                <dt>Y</dt>
+                <dd></dd>
+              </div>
+              <div>
+                <dt>Z</dt>
+                <dd></dd>
+              </div>
+              <p class="dro-tool"></p>
+            </dl>
+            <p class="cut-say" aria-live="polite"></p>
+            <ol class="cut-list"></ol>
+          </div>
+          <p class="cut-hint" aria-hidden="true">Scroll to cut it</p>
+          <a class="cut-skip" href="#try">Skip the film</a>
+        </div>
+      </section>
+
+      <section class="mill dark" id="mill" aria-labelledby="mill-h">
+        <h2 id="mill-h">Watch it being cut</h2>
+        <div class="mill-film">
+          <video
+            muted
+            playsinline
+            preload="none"
+            poster="film/raw-t.webp"
+            aria-label="A milling machine cuts a block into a finished housing"
+          ></video>
+          <p class="mill-say" aria-live="polite"></p>
+        </div>
+        <div class="mill-tabs" role="group" aria-label="Steps"></div>
+      </section>
+
+      <section class="try" id="try" aria-labelledby="try-h">
+        <div class="try-words">
+          <h2 id="try-h">Will your part fit?</h2>
+          <p class="lead">
+            Open a 3D file and see at once. It stays on your computer until you decide to send it.
+          </p>
+          <div class="try-drop">
+            <label class="button"
+              ><input class="sr" type="file" accept=".stl,.step,.stp" />Open a STEP or STL
+              file</label
+            >
+            <p class="small-print">Or drop one on the part.</p>
+          </div>
+          <div class="try-facts" aria-live="polite">
+            <p class="try-name"></p>
+            <dl class="num">
+              <div>
+                <dt>Size</dt>
+                <dd class="try-size"></dd>
+              </div>
+              <div>
+                <dt>Metal in it</dt>
+                <dd class="try-weight"></dd>
+              </div>
+            </dl>
+            <p class="try-says"></p>
+            <ul class="try-fits"></ul>
+          </div>
+          <div class="try-act">
+            <a class="button try-go" href="quote/">Get a price for this part</a>
+            <button class="link try-units" type="button" hidden></button>
+          </div>
+        </div>
+        <div class="try-view" data-drop>
+          <canvas aria-label="The part in 3D. Drag to turn it."></canvas>
+          <img
+            class="try-still"
+            src="mat/aluminium.webp"
+            alt=""
+            width="1600"
+            height="1200"
+            loading="lazy"
+          />
+          <p class="try-tip">Drag to turn it</p>
+        </div>
+      </section>
+
+      <section class="tight dark" id="tight" aria-labelledby="tight-h">
+        <div class="tight-words">
+          <h2 id="tight-h">How tight is tight?</h2>
+          <p class="lead">
+            Every size needs a little room for error. Too little costs you money. Move it and
+            compare it with a human hair.
+          </p>
+          <label for="tight-in" class="sr">Room for error</label>
+          <input id="tight-in" type="range" min="0" max="100" value="22" step="0.5" />
+          <div class="tight-ends small-print" aria-hidden="true">
+            <span>Loose</span><span>Tight</span>
+          </div>
+          <p class="tight-size num"></p>
+          <p class="tight-says" aria-live="polite"></p>
+        </div>
+        <div class="tight-view">
+          <canvas
+            role="img"
+            aria-label="A human hair, cut through, beside the room for error at the same scale"
+          ></canvas>
+        </div>
+      </section>
+
+      <section class="probe dark" id="probe" aria-labelledby="probe-h">
+        <div class="probe-film"><canvas aria-hidden="true"></canvas></div>
+        <div class="probe-words">
+          <h2 id="probe-h">Measured before it leaves</h2>
+          <p class="lead">
+            A ruby tip touches the sizes that matter. You get the numbers with the parts.
+          </p>
+          <ol class="probe-list num"></ol>
+          <p class="small-print">
+            Sample values for the sample part. <a href="quality/">How we measure</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="after" id="after" aria-labelledby="after-h">
+        <div class="wrap">
+          <h2 id="after-h">What happens to your file</h2>
+          <ol class="after-list">
+            <li>
+              <p class="after-when">1 hour</p>
+              <h3>A machinist opens it</h3>
+              <p>A person who will stand at the machine, not a form.</p>
+            </li>
+            <li>
+              <p class="after-when">1 working day</p>
+              <h3>You get one price</h3>
+              <p>Questions come in the same email, together with ways to make it cheaper.</p>
+            </li>
+            <li>
+              <p class="after-when">2 to 4 weeks</p>
+              <h3>We cut and measure</h3>
+              <p>You see the first piece in photos before we run the rest.</p>
+            </li>
+            <li>
+              <p class="after-when">Next time</p>
+              <h3>Reorder in one line</h3>
+              <p>We keep the program and the fixtures, so the second order skips the setup.</p>
+            </li>
+          </ol>
+          <p class="small-print">
+            Sample targets. A real shop puts its own times here, and keeps them.
+          </p>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-h">
+        <div class="wrap faq-in">
+          <h2 id="faq-h">Before you send a file</h2>
+          <div class="asks">
+            <details class="ask">
+              <summary>Which files can you read?</summary>
+              <p>
+                STEP is best, because it holds true curves. STL works for a first price. Send a PDF
+                drawing too if some sizes matter more than others.
+              </p>
+            </details>
+            <details class="ask">
+              <summary>Is there a smallest order?</summary>
+              <p>
+                No. One part is fine. The first piece costs most, because the setup is the same for
+                one or for fifty.
+              </p>
+            </details>
+            <details class="ask">
+              <summary>Who sees my drawing?</summary>
+              <p>
+                The person who prices it and the person who cuts it. We sign your confidentiality
+                agreement before you send the file, if you want that.
+              </p>
+            </details>
+            <details class="ask">
+              <summary>What if the design is not finished?</summary>
+              <p>
+                Send what you have. A machinist can often point to the one corner that doubles the
+                price.
+              </p>
+            </details>
+            <details class="ask">
+              <summary>Can you match a part I already have?</summary>
+              <p>
+                Usually. Mail it in. We measure it, draw it, and you approve the drawing before
+                anything is cut.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

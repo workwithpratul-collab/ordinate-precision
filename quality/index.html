@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-root="../">
+  <head>
+    <!-- head -->
+    <title>Quality | Ordinate Precision (concept)</title>
+    <meta
+      name="description"
+      content="How we measure: a ruby probe on every size that matters, a report in the box, and as many parts checked as you need."
+    />
+  </head>
+  <body data-at="quality">
+    <!-- top -->
+    <main id="main">
+      <section class="probe dark" id="probe" aria-labelledby="probe-h">
+        <div class="probe-film"><canvas aria-hidden="true"></canvas></div>
+        <div class="probe-words">
+          <h1 id="probe-h">Numbers, not promises</h1>
+          <p class="lead">Pick a size and watch it being measured.</p>
+          <ol class="probe-list num"></ol>
+          <p class="small-print">Sample values for the sample part.</p>
+        </div>
+      </section>
+      <section class="lot wrap band" id="lot">
+        <div class="lot-words">
+          <h2>How many do we measure?</h2>
+          <p class="lead">Every part is looked at. This is how many go under the probe.</p>
+          <div class="chips" role="group" aria-label="How closely"></div>
+          <label for="lot-in">Parts in your order</label>
+          <input id="lot-in" type="range" min="1" max="400" value="60" />
+          <p class="lot-says num" aria-live="polite"></p>
+        </div>
+        <div class="lot-dots" aria-hidden="true"></div>
+      </section>
+      <section class="wrap band two" id="report">
+        <div>
+          <h2>The report in the box</h2>
+          <p class="lead gap">One page, readable by your buyer and your inspector.</p>
+          <button class="button gap" type="button" data-print>Print the sample report</button>
+        </div>
+        <div class="sheet num" tabindex="0" role="region" aria-label="Sample report"></div>
+      </section>
+      <section class="wrap band two">
+        <h2>Papers</h2>
+        <ul class="slots">
+          <li>
+            <b>Quality certificate</b
+            ><span>A real shop shows its own here, with the number and the date it ends</span>
+          </li>
+          <li>
+            <b>Material certificate</b
+            ><span>Sent with every order, with the batch number of the metal</span>
+          </li>
+          <li><b>First article report</b><span>On request, before we run the rest</span></li>
+        </ul>
+      </section>
+    </main>
+    <!-- end -->
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>

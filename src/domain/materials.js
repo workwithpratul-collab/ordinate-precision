@@ -1,0 +1,67 @@
+// Typical handbook values for common grades. cost and time are rough steps from 1 to 5, not prices.
+export const MATERIALS = [
+  {
+    id: "aluminium",
+    name: "Aluminum 6061",
+    short: "Aluminum",
+    density: 2.7,
+    cost: 1,
+    time: 1,
+    says: "Light, stiff enough, and quick to cut. Start here unless something rules it out.",
+    good: "Housings, brackets, fixtures",
+    watch: "Threads wear. Ask for steel inserts where a bolt comes out often.",
+    finish: "Anodize, bead blast, or leave as cut",
+  },
+  {
+    id: "stainless",
+    name: "Stainless 304",
+    short: "Stainless",
+    density: 8.0,
+    cost: 3,
+    time: 3,
+    says: "Washes down, does not rust indoors, and weighs three times as much.",
+    good: "Food machinery, lab gear, marine fittings",
+    watch: "Slow to cut. If it never gets wet, plain steel costs less.",
+    finish: "Passivate, brush, or electropolish",
+  },
+  {
+    id: "brass",
+    name: "Brass 360",
+    short: "Brass",
+    density: 8.5,
+    cost: 3,
+    time: 1,
+    says: "The easiest metal to cut cleanly, and it holds fine threads.",
+    good: "Valves, fittings, electrical parts",
+    watch: "Contains lead. Drinking water parts need a lead-free grade.",
+    finish: "Polish, nickel plate, or leave as cut",
+  },
+  {
+    id: "titanium",
+    name: "Titanium Grade 5",
+    short: "Titanium",
+    density: 4.43,
+    cost: 5,
+    time: 5,
+    says: "As strong as many steels at just over half the weight.",
+    good: "Aircraft, medical, racing",
+    watch: "Costs more to buy and far more to cut. Use it where weight really matters.",
+    finish: "Anodize for color, or bead blast",
+  },
+  {
+    id: "delrin",
+    name: "Acetal (Delrin)",
+    short: "Acetal",
+    density: 1.41,
+    cost: 1,
+    time: 1,
+    says: "A slippery, stable plastic that cuts like soft metal.",
+    good: "Gears, bushings, sliding parts",
+    watch: "Grows with heat, so very tight sizes drift between seasons.",
+    finish: "Leave as cut",
+  },
+];
+/** @param {string} id */
+export const material = (id) => MATERIALS.find((m) => m.id === id) ?? MATERIALS[0];
+/** The sample housing on this site, measured from its own 3D file. */
+export const SAMPLE = { size: [150, 100, 32.5], volume: 261.5 };
