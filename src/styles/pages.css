@@ -1570,3 +1570,43 @@
     display: none;
   }
 }
+
+/* A picture uncovered by a line that crosses it like a cutter */
+.beside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.wipe {
+  --done: 1;
+  position: relative;
+  flex: 1;
+  min-height: 15rem;
+  margin: 0;
+}
+.wipe img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 calc((1 - var(--done)) * 100%) 0 0);
+}
+.wipe::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem auto -0.5rem calc(var(--done) * 100%);
+  width: 2px;
+  background: var(--dye);
+  opacity: calc((1 - var(--done)) * 12);
+}
+@media (max-width: 62rem) {
+  .beside {
+    gap: 1rem;
+  }
+  .wipe {
+    flex: none;
+    min-height: 0;
+    height: clamp(8rem, 20svh, 16rem);
+  }
+}
