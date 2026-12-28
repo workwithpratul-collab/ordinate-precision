@@ -1610,3 +1610,12 @@
     height: clamp(8rem, 20svh, 16rem);
   }
 }
+@media (max-width: 62rem) and (max-height: 45rem) and (orientation: portrait) {
+  .plain li {
+    padding: 0.55rem 0;
+    line-height: 1.4;
+  }
+  .wipe {
+    height: 7.4rem;
+  }
+}
