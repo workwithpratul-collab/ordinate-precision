@@ -8,11 +8,18 @@ const launchOptions = {
 
 export default defineConfig({
   testDir: "tests/e2e",
-  use: { baseURL: "http://localhost:4173", launchOptions },
-  projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "phone", use: { ...devices["Pixel 7"] } },
-  ],
+  use: { baseURL: "http://localhost:4173" },
+  // ENGINES=1 runs Safari's engine and Firefox instead. GitHub does this on every push.
+  projects: process.env.ENGINES
+    ? [
+        { name: "iphone", use: { ...devices["iPhone 15"] } },
+        { name: "safari", use: { ...devices["Desktop Safari"] } },
+        { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+      ]
+    : [
+        { name: "desktop", use: { ...devices["Desktop Chrome"], launchOptions } },
+        { name: "phone", use: { ...devices["Pixel 7"], launchOptions } },
+      ],
   webServer: {
     command: "npm run build && npm run preview",
     url: "http://localhost:4173",
