@@ -269,3 +269,9 @@ input[type="range"]::-moz-range-thumb {
     display: none;
   }
 }
+
+@media (max-width: 62rem) and (orientation: portrait) {
+  .cut-lines .drawing text {
+    font-size: 34px;
+  }
+}

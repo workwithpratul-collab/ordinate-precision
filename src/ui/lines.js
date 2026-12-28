@@ -26,7 +26,8 @@ export function drawing(view, { block = true, dims = true } = {}) {
   }
   if (dims) {
     const g = make("g", { class: "dims" });
-    for (const q of d.dims) {
+    // A phone has room for one length, above the block.
+    for (const q of view === "t" ? d.dims.slice(0, 1) : d.dims) {
       const [ax, ay] = q.a;
       const [bx, by] = q.b;
       let angle = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
@@ -53,17 +54,20 @@ export function drawing(view, { block = true, dims = true } = {}) {
     }
     // The size that matters most: the seat for the bearing.
     const [l] = d.bore;
-    const x = l[0] - d.w * 0.075;
-    const y = l[1] - d.h * 0.2;
+    const tall = view === "t";
+    const x = tall ? l[0] + 40 : l[0] - d.w * 0.075;
+    const y = tall ? l[1] + 330 : l[1] - d.h * 0.2;
+    const way = tall ? 1 : -1;
+    const long = tall ? 150 : 130;
     const box = make("g", { class: "dim lead-line" });
     box.append(
       make("path", {
-        d: `M${l[0] + 6} ${l[1] - 9}L${x} ${y}h-${view === "t" ? 120 : 130}`,
+        d: `M${l[0] + 6} ${l[1] + 9 * way}L${x} ${y}h${way * long}`,
         pathLength: 1,
         class: "seen",
       }),
     );
-    const t = make("text", { x: x - (view === "t" ? 60 : 65), y: y - 11, "text-anchor": "middle" });
+    const t = make("text", { x: x + (way * long) / 2, y: y - 11, "text-anchor": "middle" });
     onUnit((u) => (t.textContent = `Ø${size(48, u)}`));
     box.append(t);
     g.append(box);
