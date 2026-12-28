@@ -201,15 +201,8 @@ function film(root) {
     rows[k].style.setProperty("--done", share.toFixed(3));
     if (k === now) return;
     now = k;
-    say.textContent = STEPS[k].say;
-    say.getAnimations().forEach((a) => a.cancel());
-    say.animate(
-      [
-        { opacity: 0, transform: "translateX(-0.8em)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" },
-    );
+    // A new element each time: it comes in by itself and is always painted.
+    say.replaceChildren(el("span", "come", STEPS[k].say));
     rows.forEach((li, i) => {
       li.classList.toggle("done", i < k);
       li.classList.toggle("on", i === k);
