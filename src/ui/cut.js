@@ -13,6 +13,7 @@ import { onUnit, unit } from "./units.js";
 
 const page = document.documentElement;
 const phone = () => matchMedia("(max-width: 62rem)").matches;
+const upright = () => matchMedia("(max-width: 62rem) and (orientation: portrait)").matches;
 
 export function startCut() {
   const root = need("#cut");
@@ -30,7 +31,7 @@ function opening(root) {
     box.remove();
     return;
   }
-  const svg = drawing(phone() ? "t" : "d");
+  const svg = drawing(upright() ? "t" : "d");
   box.append(svg);
   // The same lines once more in white, inside the window, so each half is easy to read on what lies behind it.
   const white = /** @type {SVGSVGElement} */ (svg.cloneNode(true));

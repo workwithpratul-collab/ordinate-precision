@@ -92,19 +92,15 @@ export function startHair() {
       pen.shadowBlur = Math.min(26, thick * 0.16);
       pen.shadowOffsetY = Math.min(8, thick * 0.05) * d;
       pen.drawImage(strand, left, base - ph * (421 / 440), pw, ph);
-      // A very thin hair would end before the edge of the picture, so it carries on.
-      for (let x = left; x > 0; x -= pw * 0.8)
-        pen.drawImage(
-          strand,
-          0,
-          0,
-          strand.width * 0.8,
-          strand.height,
-          x - pw * 0.8 + 0.5,
-          base - ph * (421 / 440),
-          pw * 0.8,
-          ph,
-        );
+      // A very thin hair would end before the edge of the picture. It carries on in mirrored pieces, which leave no seam.
+      const piece = pw * 0.8;
+      for (let x = left, k = 1; x > 0; x -= piece, k++) {
+        pen.save();
+        pen.translate(k % 2 ? x : x - piece, base - ph * (421 / 440));
+        if (k % 2) pen.scale(-1, 1);
+        pen.drawImage(strand, 0, 0, strand.width * 0.8, strand.height, 0, 0, piece + 0.5, ph);
+        pen.restore();
+      }
       pen.restore();
     }
     // Names and sizes, as on a drawing.

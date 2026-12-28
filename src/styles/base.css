@@ -32,6 +32,12 @@ html {
   -webkit-text-size-adjust: 100%;
   scrollbar-gutter: stable;
 }
+/* A large screen is also further away. */
+@media (min-width: 106rem) and (min-height: 50rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
 html.held {
   overflow: hidden;
 }

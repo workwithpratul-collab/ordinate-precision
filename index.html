@@ -11,14 +11,14 @@
       rel="preload"
       as="image"
       href="film/raw-d.webp"
-      media="(min-width: 62.01rem)"
+      media="(min-width: 62.01rem), (orientation: landscape)"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="image"
       href="film/raw-t.webp"
-      media="(max-width: 62rem)"
+      media="(max-width: 62rem) and (orientation: portrait)"
       fetchpriority="high"
     />
     <script>
@@ -39,7 +39,10 @@
           <div class="cut-shop">
             <div class="cut-box">
               <picture>
-                <source media="(max-width: 62rem)" srcset="film/raw-t.webp" />
+                <source
+                  media="(max-width: 62rem) and (orientation: portrait)"
+                  srcset="film/raw-t.webp"
+                />
                 <img
                   src="film/raw-d.webp"
                   alt="A block of aluminum in a machine vise. Its top is painted blue, with the outline of the part scratched into it."
