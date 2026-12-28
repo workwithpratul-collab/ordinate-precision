@@ -814,6 +814,10 @@
   .cut-title h1 {
     font-size: clamp(1.7rem, 9svh, 3rem);
   }
+  .cut-title .lead {
+    max-width: 34vw;
+    font-size: 1rem;
+  }
   .mill-film video {
     object-fit: contain;
   }
@@ -825,6 +829,14 @@
 
 /* An iPhone shows about 660 pixels between its bars. Every section still fits one screen. */
 @media (max-width: 62rem) and (max-height: 45rem) and (orientation: portrait) {
+  .cut-title {
+    top: 3.7rem;
+  }
+  .cut-title .lead {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    line-height: 1.38;
+  }
   .try-words h2 {
     margin-top: 1rem;
   }
