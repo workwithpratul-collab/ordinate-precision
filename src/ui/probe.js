@@ -72,18 +72,27 @@ export function startProbe(root) {
       },
     });
   }
+  // The first size is measured as soon as the part is in view and its first pictures are here.
+  let begun = false;
+  let inView = false;
+  const begin = () => {
+    if (begun || !loaded || !inView) return;
+    begun = true;
+    if (still) rows.forEach((li) => li.classList.add("read"));
+    if (at.f === 0) go(0);
+  };
   near(root, () => {
-    loaded = true;
     film.load();
+    setTimeout(() => {
+      loaded = true;
+      begin();
+    }, 700);
   });
-  // The first size is measured as soon as the part is in view.
   new IntersectionObserver(
-    (es, o) => {
-      if (!es[0].isIntersecting || !loaded) return;
-      o.disconnect();
-      if (still) rows.forEach((li) => li.classList.add("read"));
-      go(0);
+    ([e]) => {
+      inView = e.intersectionRatio > 0.35;
+      begin();
     },
-    { threshold: [0.35, 0.6] },
+    { threshold: [0, 0.36, 0.6] },
   ).observe(canvas);
 }

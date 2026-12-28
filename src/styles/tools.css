@@ -81,15 +81,18 @@ input[type="range"]::-moz-range-thumb {
   overflow: clip;
   background: #1d2022;
 }
+/* The part stands beside the words, never behind them. It takes 62 % of the width of its picture. */
 .probe-film {
   position: absolute;
-  inset: 0;
-}
-.probe-film::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #1d2022 22%, rgb(29 32 34 / 0.75) 40%, rgb(29 32 34 / 0) 62%);
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(100%, calc((100% - var(--gut) - 33.5rem) / 0.62), 160svh);
+  aspect-ratio: 1.6;
+  mask-image:
+    linear-gradient(90deg, transparent 4%, #000 34%),
+    linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
 }
 .probe-film canvas {
   width: 100%;
@@ -98,7 +101,7 @@ input[type="range"]::-moz-range-thumb {
 .probe-words {
   position: relative;
   padding: 3.5rem var(--gut);
-  width: min(35rem, 47%);
+  width: min(31rem, 47%);
   box-sizing: content-box;
 }
 .probe-words .lead {
@@ -129,6 +132,7 @@ input[type="range"]::-moz-range-thumb {
 .probe-got {
   font-size: 1.35rem;
   font-weight: 600;
+  text-align: right;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.45s var(--ease);
 }
@@ -193,14 +197,14 @@ input[type="range"]::-moz-range-thumb {
   }
   .probe-film {
     position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    aspect-ratio: auto;
     height: min(100vw, 41svh);
     max-width: 44rem;
     margin: auto;
-  }
-  .probe-film::after {
-    inset: auto 0 0;
-    height: 5rem;
-    background: linear-gradient(transparent, #1d2022);
+    mask-image: linear-gradient(#000 86%, transparent);
   }
   .probe-words {
     width: auto;
