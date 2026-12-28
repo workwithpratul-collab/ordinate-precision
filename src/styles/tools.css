@@ -253,3 +253,19 @@ input[type="range"]::-moz-range-thumb {
     padding: 0.42rem 0 0.5rem;
   }
 }
+
+@media (max-width: 62rem) and (max-height: 45rem) {
+  .probe-film {
+    height: 34svh;
+  }
+  .probe-words h1,
+  .probe-words h2 {
+    font-size: 1.75rem;
+  }
+  .probe-words h2 br {
+    display: none;
+  }
+  .probe-words .lead {
+    display: none;
+  }
+}

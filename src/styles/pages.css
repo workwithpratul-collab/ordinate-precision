@@ -1344,3 +1344,24 @@
     box-shadow: none;
   }
 }
+
+@media (max-width: 62rem) and (max-height: 45rem) {
+  .room-words .lead {
+    display: none;
+  }
+  .room-draw {
+    height: 22svh;
+  }
+  .metal-view {
+    height: 31svh;
+  }
+  .metal-card {
+    min-height: 0;
+  }
+  .trade-draw {
+    height: 20svh;
+  }
+  .board h1 + .quiet .link {
+    min-height: 0;
+  }
+}

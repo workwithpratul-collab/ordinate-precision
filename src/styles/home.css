@@ -615,39 +615,36 @@
     padding-inline: var(--gut);
   }
   .mill-film {
-    position: relative;
-    margin-top: 0.9rem;
-    height: calc(100svh - var(--dock) - 17.4rem);
-    min-height: 18rem;
-    overflow: hidden;
+    margin-top: 0.7rem;
   }
   .mill-film video {
     width: 100%;
-    height: 100%;
+    height: calc(100svh - var(--dock) - 15.6rem);
+    min-height: 16rem;
     object-fit: cover;
-    object-position: 50% 72%;
+    object-position: 50% 50%;
   }
   .mill-say {
-    position: absolute;
-    inset: auto 0 0;
     max-width: none;
-    min-height: 6.8rem;
+    min-height: 3.9rem;
     display: flex;
-    align-items: flex-end;
-    padding: 2.5rem var(--gut) 0.7rem;
-    font-size: 1.25rem;
-    line-height: 1.2;
+    align-items: center;
+    padding: 0.7rem var(--gut) 0.2rem;
+    font-size: 1.16rem;
+    line-height: 1.22;
     font-weight: 560;
-    background: linear-gradient(transparent, rgb(21 25 27 / 0.95) 60%);
   }
   .mill-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.4rem;
-    padding: 0.7rem var(--gut) 0;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+    padding: 0.6rem var(--gut) 0;
   }
   .mill-tabs button {
-    min-height: 2.75rem;
+    min-height: 3rem;
+    line-height: 1.15;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.98rem;
     background: var(--dark-2);
     font-weight: 560;
   }
@@ -823,5 +820,40 @@
   .try-view,
   .tight-view {
     height: 70svh;
+  }
+}
+
+/* An iPhone shows about 660 pixels between its bars. Every section still fits one screen. */
+@media (max-width: 62rem) and (max-height: 45rem) and (orientation: portrait) {
+  .try-words h2 {
+    margin-top: 1rem;
+  }
+  .try-words .lead {
+    display: none;
+  }
+  .try-view {
+    height: 25svh;
+    margin-top: 0.6rem;
+  }
+  .try-facts {
+    padding-top: 0.45rem;
+  }
+  .try-act {
+    margin-bottom: 0.9rem;
+  }
+  .tight-view {
+    height: 34svh;
+  }
+  .tight-size {
+    font-size: 2.3rem;
+  }
+  .after {
+    padding-block: 1.6rem 1.4rem;
+  }
+  .after-list li {
+    padding-bottom: 0.9rem;
+  }
+  .after-list p:not(.after-when) {
+    line-height: 1.4;
   }
 }
