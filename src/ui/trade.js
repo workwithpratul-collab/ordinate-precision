@@ -80,7 +80,9 @@ export function startTrade() {
           easing: "cubic-bezier(.6,0,.2,1)",
         }),
       );
-    text.replaceChildren(el("h2", "", t.what), el("p", "", t.text));
+    // The first text is in the page already.
+    if (need("h2", text).textContent !== t.what)
+      text.replaceChildren(el("h2", "", t.what), el("p", "", t.text));
     [t.name, ...Object.values(t.block)].forEach((v, k) => roll(cells[k], v));
   };
   TRADES.forEach((t, i) => {

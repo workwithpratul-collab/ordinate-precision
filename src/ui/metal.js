@@ -21,6 +21,7 @@ export function startMetal() {
   const root = need("#metal");
   const box = need(".metal-box", root);
   const card = need(".metal-card", root);
+  const intro = need(".lead", card);
   const names = need(".metal-names", root);
   const tall = matchMedia("(max-width: 62rem)").matches;
   const scrolls = !tall && !still;
@@ -83,13 +84,8 @@ export function startMetal() {
     on = i;
     all("button", names).forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
     if (i < 0) {
-      card.replaceChildren(
-        el(
-          "p",
-          "lead",
-          "This is the drawing. It is the same for all of them, and so is the cutting. The metal changes everything else.",
-        ),
-      );
+      // These words are in the page already. They come back when the reader scrolls back.
+      if (card.firstElementChild !== intro) card.replaceChildren(intro);
       return;
     }
     const m = MATERIALS[i];

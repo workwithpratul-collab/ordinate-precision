@@ -329,3 +329,9 @@ input[type="range"]::-moz-range-thumb {
     mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
   }
 }
+/* On a phone the picture gives way to the list. The list's place is kept, so the heading never jumps. */
+@media (max-width: 62rem) and (orientation: portrait) {
+  .tool .probe-list {
+    min-height: 16.5rem;
+  }
+}

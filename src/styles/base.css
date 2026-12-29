@@ -627,3 +627,9 @@ button {
 .tool main > :first-child :not(h1, .lead, :has(h1, .lead)) {
   visibility: hidden;
 }
+
+/* These first words are in the page itself, so they are readable before any script runs. */
+.tool .trade-text,
+.tool .trade-text * {
+  visibility: visible !important;
+}
