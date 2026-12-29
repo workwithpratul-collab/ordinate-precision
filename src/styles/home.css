@@ -406,6 +406,8 @@
   height: 100%;
   object-fit: contain;
   transition: opacity 0.5s;
+  /* It lies over the part, so a finger has to pass through it. */
+  pointer-events: none;
 }
 .live .try-still {
   opacity: 0;

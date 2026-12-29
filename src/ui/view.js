@@ -46,7 +46,9 @@ export function startView(canvas) {
   turn.enableZoom = false;
   turn.autoRotate = !still;
   turn.autoRotateSpeed = 1.1;
+  // Sideways turns the part, up and down still scrolls the page. A short swipe turns it well round.
   canvas.style.touchAction = "pan-y";
+  if (matchMedia("(pointer: coarse)").matches) turn.rotateSpeed = 0.55;
   const holder = new Group();
   scene.add(holder);
   const metal = new MeshStandardMaterial({

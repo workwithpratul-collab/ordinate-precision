@@ -171,6 +171,20 @@ test("a size picked at once is not overruled by the first measurement", async ({
   await expect(row).toHaveClass(/read/, { timeout: 6000 });
 });
 
+test("a finger or a mouse really turns the part", async ({ page }) => {
+  await visit(page, "");
+  await page.locator("#try").scrollIntoViewIfNeeded();
+  await expect(page.locator("#try")).toHaveClass(/live/, { timeout: 15000 });
+  const canvas = page.locator(".try-view canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  // Nothing may lie over it.
+  const free = await canvas.evaluate((c) => {
+    const r = c.getBoundingClientRect();
+    return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === c;
+  });
+  expect(free).toBe(true);
+});
+
 test("sampling follows the plan", async ({ page }) => {
   await visit(page, "quality/");
   await page.getByRole("button", { name: "By the table" }).click();
