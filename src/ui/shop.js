@@ -309,7 +309,8 @@ vec3 night(vec3 c){ float k = c.b/max(c.r,.0008); float m = smoothstep(1.8,3.0,k
   let out = 0;
   function loop(/** @type {number} */ now) {
     requestAnimationFrame(loop);
-    const dt = Math.min(0.05, (now - then) / 1000 || 0.016);
+    const real = (now - then) / 1000 || 0.016;
+    const dt = Math.min(0.05, real);
     then = now;
     if (document.hidden || !w) return;
     if (!s.born) {
@@ -387,9 +388,19 @@ vec3 night(vec3 c){ float k = c.b/max(c.r,.0008); float m = smoothstep(1.8,3.0,k
     if (here) {
       let down = s.down;
       if (s.auto >= 0) {
-        s.auto += dt / 9;
+        // Nine seconds on every device: a slow one takes several small cuts for each picture it shows.
+        const cuts = Math.max(1, Math.min(12, Math.ceil(real / 0.05)));
+        const bit = Math.min(real / cuts, 0.05);
+        const cut = (/** @type {number} */ a) =>
+          mill.want.set(Math.asin(Math.sin(a * 60)) * 52, 53 - a * 106, 0);
+        for (let i = 1; i < cuts; i++) {
+          s.auto += bit / 9;
+          cut(s.auto);
+          mill.step(bit, true);
+        }
+        s.auto += bit / 9;
         const a = s.auto;
-        mill.want.set(Math.asin(Math.sin(a * 60)) * 52, 53 - a * 106, 0);
+        cut(a);
         down = true;
         if (a >= 1) {
           s.auto = -1;
