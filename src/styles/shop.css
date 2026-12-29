@@ -1,0 +1,548 @@
+.shop .track {
+  height: 480vh;
+  height: 480lvh;
+}
+.shop .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100lvh;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #07090b;
+}
+.shop.is-two .stage.is-busy {
+  touch-action: none;
+}
+.shop .stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shop .one,
+.shop .two {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+  z-index: 2;
+}
+.shop .one::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#07090bd0, #07090b70 24%, #07090b00 44%),
+    linear-gradient(0deg, #07090bd0, #07090b00 24%);
+  opacity: 0;
+  transition: opacity 1s;
+}
+.shop.is-read .one::before {
+  opacity: 1;
+}
+.shop h1 {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 3.3rem);
+  left: 1.2rem;
+  right: 1rem;
+  font-size: clamp(3.3rem, 16.4vw, 5rem);
+  line-height: 0.88;
+  font-weight: 640;
+  font-stretch: 62%;
+  letter-spacing: -0.015em;
+}
+.shop h1 span {
+  display: block;
+  opacity: 0;
+}
+.shop.is-read h1 span {
+  animation: strike 0.62s steps(1) forwards;
+}
+.shop.is-read h1 span + span {
+  animation-delay: 0.34s;
+}
+@keyframes strike {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  16% {
+    opacity: 0.1;
+  }
+  34% {
+    opacity: 0.1;
+  }
+  40% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.4;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+.shop .sub {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 3.3rem + 1.76 * clamp(3.3rem, 16.4vw, 5rem) + 0.9rem);
+  left: 1.2rem;
+  font-size: 1.05rem;
+  opacity: 0;
+  transition: opacity 0.7s 1s;
+}
+.shop.is-read .sub {
+  opacity: 1;
+}
+.shop .low {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.7s 1.2s,
+    transform 0.7s 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shop.is-read .low {
+  opacity: 1;
+  transform: none;
+}
+.shop.is-read .low .button {
+  pointer-events: auto;
+}
+.shop .on {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.98rem;
+}
+.shop .on::before {
+  content: "";
+  width: 2px;
+  height: 1.8rem;
+  background:
+    linear-gradient(#fff 0 0) 0 0 / 2px 45% no-repeat,
+    #ffffff3a;
+  animation: fall 2.2s ease-in-out infinite;
+}
+@keyframes fall {
+  from {
+    background-position:
+      0 -120%,
+      0 0;
+  }
+  to {
+    background-position:
+      0 220%,
+      0 0;
+  }
+}
+.shop .look {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6.4rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 0.6s;
+  text-shadow: 0 0 10px #07090b;
+}
+.shop.is-read .look {
+  opacity: 1;
+  transition-delay: 1.8s;
+}
+.shop.is-read.is-looked .look {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.shop .look svg {
+  width: 7.2rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  animation: sway 2.8s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(-13px);
+  }
+  50% {
+    transform: translateX(13px);
+  }
+}
+
+.shop .two {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.4s;
+}
+.shop.is-two .two {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s;
+}
+.shop .two::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  background: linear-gradient(0deg, #07090bf2, #07090bc0 45%, #07090b00);
+}
+.shop .say {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: calc(env(safe-area-inset-bottom) + 5.6rem);
+}
+.shop .say h2 {
+  font-size: clamp(2.9rem, 14vw, 4.4rem);
+  line-height: 0.88;
+  font-weight: 640;
+  font-stretch: 62%;
+  letter-spacing: -0.015em;
+}
+.shop .say p {
+  margin-top: 0.55rem;
+  font-size: 1.06rem;
+  line-height: 1.35;
+  max-width: 24em;
+}
+.shop .say > * {
+  animation: up 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.shop .read {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: calc(env(safe-area-inset-bottom) + 1.1rem);
+  display: flex;
+  gap: 1.1rem;
+  align-items: end;
+  font-variant-numeric: tabular-nums;
+}
+.shop .read dt {
+  font-size: 0.86rem;
+  color: #a9b8c0;
+}
+.shop .read dd {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 560;
+  min-width: 3.35rem;
+}
+.shop .read .left {
+  display: none;
+}
+.shop .read {
+  transition: opacity 0.4s;
+}
+.shop.is-made .read {
+  opacity: 0;
+}
+
+.shop .on {
+  white-space: nowrap;
+}
+
+.shop.is-plain .track,
+.shop.is-plain .stage {
+  height: 100svh;
+  min-height: 0;
+}
+.shop.is-plain .hint,
+.shop.is-plain .look,
+.shop.is-plain .on {
+  visibility: hidden;
+}
+.shop {
+  background: #07090b;
+  color: #f1f4f5;
+}
+.shop .stage {
+  width: auto;
+  min-height: 34rem;
+}
+.shop h1 {
+  letter-spacing: -0.015em;
+}
+.shop .button {
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.shop .low .button {
+  pointer-events: none;
+}
+.shop .auto {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1rem;
+}
+.shop.is-plain .stage {
+  background-size: cover;
+  background-position: 50% 50%;
+}
+.shop .say h2 {
+  font-stretch: 62%;
+}
+/* On a phone the name lies over the hall, and the dock over its floor. */
+@media (max-width: 62rem) {
+  .shop .low {
+    bottom: calc(var(--dock) + 1rem + env(safe-area-inset-bottom));
+  }
+  .shop .look {
+    bottom: calc(var(--dock) + 5.4rem + env(safe-area-inset-bottom));
+  }
+  .shop .say {
+    bottom: calc(var(--dock) + 5.4rem + env(safe-area-inset-bottom));
+  }
+  .shop .read,
+  .shop .auto {
+    bottom: calc(var(--dock) + 0.9rem + env(safe-area-inset-bottom));
+  }
+  .shop h1 {
+    top: calc(env(safe-area-inset-top) + 4rem);
+  }
+  .shop .sub {
+    top: calc(env(safe-area-inset-top) + 4rem + 1.76 * clamp(3.3rem, 16.4vw, 5rem) + 0.8rem);
+  }
+  body[data-hero] .rail {
+    background: none;
+  }
+}
+/* Wide: the words stand on the left, the machine and the block on the right. */
+.shop [data-shape="wide"] .one::before {
+  background:
+    linear-gradient(90deg, #07090be0, #07090b80 32%, #07090b00 58%),
+    linear-gradient(0deg, #07090bb0, #07090b00 24%);
+}
+.shop [data-shape="wide"] .two::before {
+  inset: 0;
+  height: auto;
+  background: linear-gradient(90deg, #07090bf0, #07090ba8 30%, #07090b00 54%);
+}
+@media (min-width: 62.01rem) {
+  .shop h1 {
+    top: auto;
+    left: var(--gut);
+    bottom: 13.2rem;
+    font-size: clamp(4.4rem, 8.2vw, 9rem);
+  }
+  .shop .sub {
+    top: auto;
+    left: var(--gut);
+    bottom: 9.6rem;
+    font-size: 1.25rem;
+  }
+  .shop .low {
+    left: var(--gut);
+    right: auto;
+    bottom: 3.4rem;
+    flex-direction: row-reverse;
+    gap: 1.8rem;
+  }
+  .shop .look {
+    left: auto;
+    right: 6vw;
+    bottom: 3.2rem;
+  }
+  .shop .say {
+    left: var(--gut);
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    translate: 0 -62%;
+    width: min(27rem, 34vw);
+  }
+  .shop .say h2 {
+    font-size: clamp(3.6rem, 6.4vw, 7rem);
+  }
+  .shop .say p {
+    font-size: 1.25rem;
+    margin-top: 1rem;
+  }
+  .shop .read {
+    left: var(--gut);
+    right: auto;
+    bottom: 3.2rem;
+    gap: 1.8rem;
+  }
+  .shop .read dd {
+    font-size: 1.5rem;
+    min-width: 4.6rem;
+  }
+  .shop .auto {
+    left: var(--gut);
+    right: auto;
+    bottom: 9.4rem;
+  }
+}
+/* Below the machine the page stays in the shop: dark metal, light words. */
+.try.dark,
+.after.dark,
+.faq.dark,
+.tight.dark {
+  --ink: var(--on-dark);
+  --ink-2: var(--on-dark-2);
+  --line: #3c464c;
+  --sheet-2: #1c2226;
+  color: var(--on-dark);
+  background: #0d1113;
+}
+.after.dark .after-when {
+  color: var(--dye-soft);
+}
+.after.dark .after-list li::before,
+.after.dark .after-list li::after {
+  background: #4a7ff0;
+}
+.try.dark .try-view {
+  background: radial-gradient(60% 60% at 50% 45%, #39444b, #171d20 75%);
+}
+.try.dark .try-name.wrong {
+  color: #ff9a8a;
+}
+.try.dark .try-fits li:not(.yes) {
+  color: #c3cdd2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop *,
+  .shop *::before {
+    animation: none !important;
+  }
+  .shop h1 span {
+    opacity: 1;
+  }
+  .shop.is-read h1 span {
+    opacity: 1;
+  }
+}
+.try.dark a:not(.button),
+.faq.dark a:not(.button),
+.after.dark a:not(.button),
+.tight.dark a:not(.button) {
+  color: var(--dye-soft);
+}
+.faq.dark summary::after,
+.faq.dark summary::before {
+  --dye: var(--dye-soft);
+}
+.faq.dark {
+  --dye: #8fb0ff;
+}
+/* The rail slides in once the lamps are on, and the hall already runs on underneath it. */
+@media (min-width: 62.01rem) {
+  .shop .track {
+    margin-left: calc(var(--rail) * -1);
+  }
+  .shop h1,
+  .shop .sub,
+  .shop .low,
+  .shop .say,
+  .shop .read,
+  .shop .auto {
+    left: calc(var(--rail) + var(--gut));
+  }
+  .wait .rail {
+    transform: translateX(-102%);
+    visibility: hidden;
+  }
+  .wait.shown .rail {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.75s var(--ease);
+  }
+}
+@media (max-width: 62rem) {
+  .wait .rail {
+    background: none;
+    color: var(--on-dark);
+  }
+  .wait .rail .units {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .wait.shown .rail .units {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s;
+  }
+  .try.dark .try-go {
+    color: var(--dye-soft);
+  }
+}
+@media (min-width: 62.01rem) {
+  .shop .say h2 {
+    font-size: clamp(2.8rem, 4.9vw, 6rem);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 24rem) {
+  .shop .read {
+    gap: 0.7rem;
+  }
+  .shop .read div:nth-child(3) {
+    display: none;
+  }
+}
+/* A phone held sideways: words on the left, picture on the right. */
+@media (max-width: 62rem) and (max-height: 30rem) {
+  .shop .stage {
+    min-height: 100lvh;
+  }
+  .shop h1 {
+    top: 3.4rem;
+    font-size: 2.7rem;
+  }
+  .shop .sub {
+    top: 8.6rem;
+  }
+  .shop .look,
+  .shop .on,
+  .shop .read {
+    display: none;
+  }
+  .shop .low {
+    left: 1.2rem;
+    right: auto;
+  }
+  .shop .say {
+    bottom: auto;
+    top: 4.6rem;
+    left: 1.2rem;
+    right: auto;
+    width: 38vw;
+  }
+  .shop .say h2 {
+    font-size: 2.6rem;
+  }
+  .shop .auto {
+    right: auto;
+    left: 1.2rem;
+  }
+}

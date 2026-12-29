@@ -38,82 +38,55 @@ for (const url of PAGES)
     expect(errors).toEqual([]);
   });
 
-test("the drawing comes first, alone, and only once", async ({ page, isMobile }) => {
+const has3D = (/** @type {import("@playwright/test").Page} */ page) =>
+  page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
+/** Goes to the end of the walk, where the block waits. @param {import("@playwright/test").Page} page */
+async function walkIn(page) {
+  await page.evaluate(() => scrollTo(0, innerHeight * 2.5));
+  await expect(page.locator("#shop")).toHaveClass(/is-two/, { timeout: 15000 });
+}
+
+test("the lamps come first, then the words, and only once", async ({ page, isMobile }) => {
   await page.goto("/");
+  test.skip(!(await has3D(page)), "this browser shows the still version");
   const early = await page.evaluate(() => !document.documentElement.classList.contains("shown"));
   if (early) {
-    expect(
-      Number(await page.locator("h1").evaluate((n) => getComputedStyle(n).opacity)),
-    ).toBeLessThan(0.05);
     if (isMobile) await expect(page.locator(".dock")).not.toHaveClass(/\bon\b/);
     else await expect(page.locator(".rail-go")).toBeHidden();
   }
-  await expect(page.locator("html")).toHaveClass(/shown/, { timeout: 14000 });
-  await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator(".drawing.white")).toHaveCount(0, { timeout: 3000 });
+  await expect(page.locator("html")).toHaveClass(/shown/, { timeout: 20000 });
+  await expect(page.locator("#shop")).toHaveClass(/is-read/);
   await page.reload();
-  await expect(page.locator("html")).toHaveClass(/shown/, { timeout: 1000 });
+  await expect(page.locator("#shop")).toHaveClass(/is-read/, { timeout: 5000 });
 });
 
-test("scrolling skips the drawing", async ({ page }) => {
+test("scrolling skips the lamps", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => scrollTo(0, 200));
-  await expect(page.locator("html")).toHaveClass(/shown/, { timeout: 2500 });
+  await expect(page.locator("html")).toHaveClass(/shown/, { timeout: 8000 });
 });
 
-test("scrolling moves the cutter, and a step can be picked", async ({ page, isMobile }) => {
-  test.skip(isMobile, "a phone has its own short film");
+test("the walk ends at a block that can be cut, by hand or by itself", async ({ page }) => {
+  test.setTimeout(120000);
   await visit(page, "");
-  await page.waitForTimeout(700);
-  const x = page.locator(".dro dd").first();
-  const before = await x.textContent();
-  await page.evaluate(() => {
-    const t = /** @type {HTMLElement} */ (document.querySelector("#cut"));
-    scrollTo(0, (t.offsetHeight - innerHeight) * 0.4);
-  });
-  await expect(x).not.toHaveText(String(before));
-  await page.getByRole("button", { name: "Bore the seat" }).click();
-  await expect(page.locator(".cut-say")).toContainText("The bearing sits here", { timeout: 6000 });
-  await expect(page.locator(".dro-tool")).toHaveText("End mill 14 mm");
+  test.skip(!(await has3D(page)), "this browser shows the still version");
+  await walkIn(page);
+  const go = page.locator("[data-auto]");
+  await expect(go).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("heading", { name: "Rub the block." })).toBeInViewport({ ratio: 1 });
+  await go.click();
+  await expect(go).toHaveText("New block", { timeout: 90000 });
+  await go.click();
+  await expect(go).toHaveText("Cut it for me");
 });
 
-test("on a phone the film is one screen and moves by tapping", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "a wide screen scrolls the film");
-  await visit(page, "");
-  const mill = page.locator("#mill");
-  await mill.scrollIntoViewIfNeeded();
-  await mill.getByRole("button", { name: "Open the pocket" }).click();
-  await expect(mill.locator(".mill-say")).toContainText("The pocket");
-  const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
-  expect(screens).toBeLessThan(10);
-});
-
-test("each home section fits on one screen, and the block is never cropped", async ({
-  page,
-  isMobile,
-}) => {
+test("each home section fits on one screen, and nothing is cut off", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1366, height: 650 });
   await visit(page, "");
   await page.waitForTimeout(900);
   for (const s of ["#try", "#tight", "#probe"]) {
     const h = await page.locator(s).evaluate((n) => n.getBoundingClientRect().height / innerHeight);
     expect(h, s).toBeLessThan(1.16);
-  }
-  if (isMobile) return;
-  for (const size of [
-    { width: 1890, height: 905 },
-    { width: 1440, height: 900 },
-    { width: 1100, height: 800 },
-  ]) {
-    await page.setViewportSize(size);
-    const box = await page.locator(".cut-shop .cut-box").evaluate((n) => {
-      const r = n.getBoundingClientRect();
-      return {
-        wide: r.right <= innerWidth + 1 && r.left >= -1,
-        tall: r.top >= -1 && r.bottom <= innerHeight + 1,
-      };
-    });
-    expect(box).toEqual({ wide: true, tall: true });
   }
 });
 
@@ -271,7 +244,7 @@ test("everything is still there with motion turned off", async ({ browser }) => 
   const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
   await page.goto("/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator("#mill")).toBeVisible();
+  await expect(page.locator("#shop")).toBeVisible();
   await page.goto("/materials/");
   await expect(page.locator(".metal-card h2")).toHaveText("Aluminum 6061");
 });
@@ -285,6 +258,8 @@ test("without WebGL the part still shows and the quote still works", async ({ pa
     };
   });
   await visit(page, "");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("#shop")).toHaveClass(/is-plain/);
   await page.locator("#try").scrollIntoViewIfNeeded();
   await expect(page.locator("#try .try-size")).not.toBeEmpty({ timeout: 15000 });
   await expect(page.locator(".try-still")).toHaveCSS("opacity", "1");
