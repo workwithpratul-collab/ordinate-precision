@@ -22,6 +22,8 @@ export function startTry(root) {
   /** @type {{name:string, tri:Float32Array, unitless:boolean, sample:boolean}|null} */
   let part = null;
   let inch = false;
+  /** Once a visitor has opened a file, the late sample never writes over the answer to it. */
+  let asked = false;
   const facts = () => {
     if (!part) return;
     const m = measure(part.tri);
@@ -57,6 +59,7 @@ export function startTry(root) {
   /** @param {File|undefined} file */
   const open = async (file) => {
     if (!file) return;
+    asked = true;
     root.classList.add("busy");
     name.textContent = `Opening ${file.name}`;
     try {
@@ -110,7 +113,11 @@ export function startTry(root) {
       }
       const tri = readStl(await file);
       if (part) view?.show(part.tri);
-      else show({ name: "Our sample housing", tri, unitless: true, sample: true });
+      else {
+        const answer = asked ? [name.textContent, name.className] : null;
+        show({ name: "Our sample housing", tri, unitless: true, sample: true });
+        if (answer) [name.textContent, name.className] = answer;
+      }
     },
     "350px",
   );

@@ -105,12 +105,19 @@ test("a STEP file is opened, measured and carried to the quote", async ({ page }
 });
 
 test("a file that is not a part gets a plain answer", async ({ page }) => {
+  // The sample arrives late on purpose, and must not write over the answer.
+  await page.route("**/sample-housing.stl", async (r) => {
+    await new Promise((ok) => setTimeout(ok, 2500));
+    await r.continue();
+  });
   await visit(page, "");
   const box = page.locator("#try");
   await box.scrollIntoViewIfNeeded();
   await box
     .locator('input[type="file"]')
     .setInputFiles({ name: "notes.stl", mimeType: "model/stl", buffer: Buffer.from("hello") });
+  await expect(box.locator(".try-name")).toContainText("could not read that STL");
+  await expect(box.locator(".try-size")).not.toBeEmpty({ timeout: 15000 });
   await expect(box.locator(".try-name")).toContainText("could not read that STL");
 });
 
