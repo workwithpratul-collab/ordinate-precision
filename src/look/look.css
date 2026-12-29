@@ -381,3 +381,14 @@ h1 span {
 .on {
   white-space: nowrap;
 }
+
+.is-plain .track,
+.is-plain .stage {
+  height: 100svh;
+  min-height: 0;
+}
+.is-plain .hint,
+.is-plain .look,
+.is-plain .on {
+  visibility: hidden;
+}

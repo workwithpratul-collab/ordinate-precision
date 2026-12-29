@@ -7,6 +7,10 @@ test.describe("first look", () => {
     const wrong = [];
     page.on("pageerror", (e) => wrong.push(e.message));
     await page.goto("/first-look/");
+    const has3d = await page.evaluate(() =>
+      Boolean(document.createElement("canvas").getContext("webgl2")),
+    );
+    test.skip(!has3d, "no WebGL 2 on this machine: the still version is shown");
     const html = page.locator("html");
     await expect(html).toHaveClass(/is-read/, { timeout: 45000 });
     await expect(page.locator(".low .ask")).toBeInViewport({ ratio: 1 });

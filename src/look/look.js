@@ -17,6 +17,12 @@ const base = import.meta.env.BASE_URL === "./" ? "../look/" : `${import.meta.env
 const FRAMES = 56;
 const RAD = Math.PI / 180;
 
+// Without 3D the page still shows its picture and its words.
+if (!document.createElement("canvas").getContext("webgl2")) {
+  root.classList.add("is-open", "is-read", "is-plain");
+  stage.style.background = `url(${base}walk/000.webp) 50% 50% / cover`;
+  throw new Error("This browser has no WebGL 2, so the still version is shown");
+}
 const gl = new THREE.WebGLRenderer({
   canvas: $("view"),
   antialias: true,
